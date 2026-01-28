@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
+  <test thread-count="5" name="positive(failed)">
+    <classes>
+      <class name="Test.Amazon">
+        <methods>
+          <include name="Addtocard"/>
+          <include name="Signin"/>
+          <include name="setup"/>
+          <include name="signout"/>
+          <include name="stopReport"/>
+          <include name="checkout"/>
+          <include name="search"/>
+        </methods>
+      </class> <!-- Test.Amazon -->
+    </classes>
+  </test> <!-- positive(failed) -->
+  <test thread-count="5" name="negative(failed)">
+    <classes>
+      <class name="Test.Amazon2">
+        <methods>
+          <include name="invalidsignin"/>
+          <include name="setup"/>
+          <include name="endReport"/>
+        </methods>
+      </class> <!-- Test.Amazon2 -->
+    </classes>
+  </test> <!-- negative(failed) -->
+</suite> <!-- Failed suite [Suite] -->
