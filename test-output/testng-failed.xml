@@ -3,17 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="Test.Amazon">
+      <class name="Test.Amazon2">
         <methods>
-          <include name="Addtocard"/>
-          <include name="Signin"/>
+          <include name="invalidsignin" invocation-numbers="0 1 2"/>
           <include name="setup"/>
-          <include name="signout"/>
-          <include name="stopReport"/>
-          <include name="checkout"/>
-          <include name="search"/>
+          <include name="endReport"/>
         </methods>
-      </class> <!-- Test.Amazon -->
+      </class> <!-- Test.Amazon2 -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
