@@ -25,7 +25,7 @@ public class Amazon2 {
 	ExtentReports extent;
 	ExtentTest test;
 	WebDriver driver;
-	int tcNumber=7;
+	int tcNumber=8;
 	@BeforeClass
 	public void setup() {
 		ExtentSparkReporter report=new ExtentSparkReporter("test-output/Amazon2.html");
@@ -41,7 +41,7 @@ public class Amazon2 {
 	
 	public void openbroswer() {
 		
-		test=extent.createTest("TC007=open broswer");
+		test=extent.createTest("TC008=open broswer");
     	driver.get("https://www.amazon.in/");
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));//implicit wait using for loading the page common wait 

@@ -102,8 +102,27 @@ public class Amazon {
         	test.pass("Payment option selected successfully");
 	}
 	@Test(dependsOnMethods="checkout")
-	public void signout() {
-		test.getExtent().createTest("TC006=Signout");
+	public void refund() {
+		test=extent.createTest("TC006-Refund");
+		//back to home
+		driver.navigate().to("https://www.amazon.in/");
+		driver.findElement(By.xpath("//a[@id='nav-orders']")).click();
+		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(15));
+		wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//label[contains(., ' orders placed ')]")));
+		
+		String text=driver.getPageSource();
+		
+		if(text.contains("0 orders placed in")) {
+			test.pass("No order available-Refund not applicable");
+		}
+		else {
+			test.pass("orders available");
+		}
+		}
+	
+	@Test(dependsOnMethods="refund")
+	 public void signout() {
+		test.getExtent().createTest("TC007=Signout");
         driver.findElement(By.xpath("//a[@id=\"nav-logo-sprites\"]")).click();
         	
         //account click
